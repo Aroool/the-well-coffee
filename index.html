@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Well Coffee House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --espresso:   #0D0705;
+      --roast:      #1C0E07;
+      --bark:       #2F1A0E;
+      --amber:      #C17B30;
+      --gold:       #E0A84B;
+      --cream:      #F0E5D0;
+      --milk:       #FBF7EF;
+      --fog:        rgba(240,229,208,0.06);
+      --ff-serif:   'Cormorant Garamond', Georgia, serif;
+      --ff-sans:    'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--espresso);
+      color: var(--cream);
+      font-family: var(--ff-sans);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── GRAIN OVERLAY ─────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── CURSOR ────────────────────────── */
+    #cursor {
+      position: fixed;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%,-50%);
+      transition: width .25s, height .25s, background .25s;
+      mix-blend-mode: difference;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid rgba(224,168,75,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: width .4s cubic-bezier(.32,.72,0,1), height .4s cubic-bezier(.32,.72,0,1), border-color .3s;
+    }
+
+    /* ── NAV ───────────────────────────── */
+    nav {
+      position: fixed;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 14px 28px;
+      background: rgba(13,7,5,0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(193,123,48,0.18);
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .nav-logo {
+      font-family: var(--ff-serif);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(240,229,208,0.55);
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-cta {
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      background: var(--gold);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 100px;
+      cursor: none;
+      font-family: var(--ff-sans);
+      font-weight: 500;
+      transition: background .3s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--cream); transform: scale(1.04); }
+
+    /* ── SECTION COMMON ────────────────── */
+    section { padding: 120px 9vw; }
+
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--ff-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 100px;
+      transition: background .3s, transform .25s cubic-bezier(.32,.72,0,1);
+    }
+    .btn-primary:hover { background: var(--cream); transform: scale(1.04); }
+    .btn-primary .arrow-wrap {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(13,7,5,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .btn-ghost {
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(240,229,208,0.45);
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .btn-ghost:hover { color: var(--cream); }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav>
+  <a href="#" class="nav-logo">The Well</a>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#craft">Our Craft</a>
+    <a href="#story">Story</a>
+    <a href="#visit">Visit</a>
+  </div>
+  <button class="nav-cta">Order Now</button>
+</nav>
+
+</body>
+</html>
