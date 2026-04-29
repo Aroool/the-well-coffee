@@ -495,6 +495,50 @@
       color: rgba(240,229,208,0.7); line-height: 1.5; margin-bottom: 40px;
     }
 
+    /* ── VISIT ─────────────────────────── */
+    #visit {
+      background: linear-gradient(135deg, var(--espresso) 0%, var(--roast) 100%);
+      text-align: center;
+      padding: 160px 9vw;
+      position: relative;
+      overflow: hidden;
+    }
+    #visit::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(193,123,48,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .visit-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(60px, 8vw, 120px);
+      font-weight: 300; line-height: 0.95; color: var(--cream);
+      margin-bottom: 40px; position: relative; z-index: 1;
+    }
+    .visit-title em { font-style: italic; color: var(--gold); display: block; }
+    .visit-meta {
+      display: flex; justify-content: center; gap: 60px;
+      margin-bottom: 64px; position: relative; z-index: 1;
+    }
+    .visit-item { font-size: 13px; font-weight: 300; color: rgba(240,229,208,0.45); line-height: 1.6; }
+    .visit-item strong { display: block; font-family: var(--ff-serif); font-size: 18px; font-weight: 400; color: var(--cream); margin-bottom: 4px; }
+
+    /* ── FOOTER ────────────────────────── */
+    footer {
+      background: var(--espresso);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 60px 9vw;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-logo { font-family: var(--ff-serif); font-size: 22px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+    .footer-copy { font-size: 12px; color: rgba(240,229,208,0.2); letter-spacing: .06em; }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(240,229,208,0.3); text-decoration: none; transition: color .3s; }
+    .footer-links a:hover { color: var(--cream); }
+
     @media (max-width: 900px) {
       #hero { grid-template-columns: 1fr; }
       .hero-content { padding: 100px 6vw 80px; max-width: 100%; }
@@ -503,6 +547,8 @@
       .brew-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
       #story { grid-template-columns: 1fr; }
       .story-visual { aspect-ratio: 16/9; }
+      .visit-meta { flex-direction: column; gap: 24px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
     }
   </style>
 </head>
@@ -680,6 +726,30 @@
     <a href="#visit" class="btn-primary">Find a Location <span class="arrow-wrap">↗</span></a>
   </div>
 </section>
+
+<!-- Visit -->
+<section id="visit">
+  <div class="section-eyebrow" style="justify-content:center; margin-bottom: 32px;">Find Us</div>
+  <h2 class="visit-title">Come As<br><em>You Are</em></h2>
+  <div class="visit-meta">
+    <div class="visit-item"><strong>Norman, OK</strong>201 E Main St · 7am – 9pm</div>
+    <div class="visit-item"><strong>OKC Midtown</strong>504 NW 23rd St · 6am – 8pm</div>
+    <div class="visit-item"><strong>Edmond</strong>1234 S Broadway · 7am – 7pm</div>
+  </div>
+  <a href="#" class="btn-primary" style="display:inline-flex;">Get Directions <span class="arrow-wrap">↗</span></a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">The Well</div>
+  <div class="footer-copy">© 2024 The Well Coffee House</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Menu</a>
+    <a href="#">Careers</a>
+    <a href="#">Wholesale</a>
+  </div>
+</footer>
 
 <script>
 /* ── THREE.JS HERO SCENE ─────────────────────── */
