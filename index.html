@@ -38,7 +38,6 @@
       cursor: none;
     }
 
-    /* ── GRAIN OVERLAY ─────────────────── */
     body::before {
       content: '';
       position: fixed;
@@ -49,7 +48,6 @@
       z-index: 9999;
     }
 
-    /* ── CURSOR ────────────────────────── */
     #cursor {
       position: fixed;
       width: 10px; height: 10px;
@@ -58,7 +56,7 @@
       pointer-events: none;
       z-index: 10000;
       transform: translate(-50%,-50%);
-      transition: width .25s, height .25s, background .25s;
+      transition: width .25s, height .25s;
       mix-blend-mode: difference;
     }
     #cursor-ring {
@@ -72,7 +70,6 @@
       transition: width .4s cubic-bezier(.32,.72,0,1), height .4s cubic-bezier(.32,.72,0,1), border-color .3s;
     }
 
-    /* ── NAV ───────────────────────────── */
     nav {
       position: fixed;
       top: 28px;
@@ -125,25 +122,86 @@
     }
     .nav-cta:hover { background: var(--cream); transform: scale(1.04); }
 
-    /* ── SECTION COMMON ────────────────── */
-    section { padding: 120px 9vw; }
+    /* ── HERO ──────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
 
-    .section-eyebrow {
+    #three-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 0 80px 9vw;
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 10px;
       letter-spacing: .22em;
       text-transform: uppercase;
       color: var(--amber);
-      margin-bottom: 20px;
+      background: rgba(193,123,48,0.1);
+      border: 1px solid rgba(193,123,48,0.25);
+      border-radius: 100px;
+      padding: 6px 16px 6px 10px;
+      margin-bottom: 36px;
+      width: fit-content;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .eyebrow-dot {
+      width: 5px; height: 5px;
+      background: var(--amber);
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(56px, 6.5vw, 96px);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -.01em;
+      color: var(--cream);
+      opacity: 0;
+      transform: translateY(40px);
+      margin-bottom: 28px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(240,229,208,0.5);
+      max-width: 420px;
+      opacity: 0;
+      transform: translateY(20px);
+      margin-bottom: 48px;
+    }
+
+    .hero-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
-    }
-    .section-eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 30px;
-      height: 1px;
-      background: var(--amber);
+      gap: 24px;
+      opacity: 0;
+      transform: translateY(20px);
     }
 
     .btn-primary {
@@ -179,6 +237,92 @@
       transition: color .3s;
     }
     .btn-ghost:hover { color: var(--cream); }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 9vw;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(240,229,208,0.25);
+      opacity: 0;
+    }
+    .scroll-line {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(to right, var(--amber), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      left: -100%;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%   { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .hero-stat-cluster {
+      position: absolute;
+      bottom: 40px;
+      right: 9vw;
+      display: flex;
+      gap: 40px;
+      opacity: 0;
+      z-index: 10;
+    }
+    .stat { text-align: right; }
+    .stat-num {
+      font-family: var(--ff-serif);
+      font-size: 32px;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(240,229,208,0.35);
+      margin-top: 4px;
+    }
+
+    section { padding: 120px 9vw; }
+
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-content { padding: 100px 6vw 80px; max-width: 100%; }
+      .hero-stat-cluster { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -196,6 +340,53 @@
   </div>
   <button class="nav-cta">Order Now</button>
 </nav>
+
+<!-- Hero -->
+<section id="hero">
+  <canvas id="three-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      Est. 2012 &nbsp;·&nbsp; Norman, Oklahoma
+    </div>
+    <h1 class="hero-title">
+      Where Every<br>
+      Sip <em>Tells A</em><br>
+      Story
+    </h1>
+    <p class="hero-sub">
+      Specialty coffee roasted with care, brewed with intention. A community gathering point where warmth meets craft.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">
+        Explore Menu
+        <span class="arrow-wrap">↗</span>
+      </a>
+      <a href="#story" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <span class="scroll-line"></span>
+    Scroll to explore
+  </div>
+
+  <div class="hero-stat-cluster">
+    <div class="stat">
+      <div class="stat-num" data-count="12">0</div>
+      <div class="stat-label">Years Brewing</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="40">0</div>
+      <div class="stat-label">Single Origins</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="3">0</div>
+      <div class="stat-label">Locations</div>
+    </div>
+  </div>
+</section>
 
 </body>
 </html>
