@@ -318,10 +318,115 @@
       background: var(--amber);
     }
 
+    /* ── MARQUEE ───────────────────────── */
+    .marquee-strip {
+      background: var(--amber);
+      overflow: hidden;
+      padding: 14px 0;
+    }
+    .marquee-track {
+      display: flex;
+      animation: marquee 24s linear infinite;
+      width: max-content;
+    }
+    .marquee-track span {
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--espresso);
+      font-weight: 500;
+      padding: 0 32px;
+    }
+    .marquee-track span::before { content: '·'; margin-right: 32px; }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── MENU ──────────────────────────── */
+    #menu {
+      background: var(--roast);
+      position: relative;
+      overflow: hidden;
+    }
+    #menu::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: -200px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(193,123,48,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 72px;
+    }
+    .menu-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(48px, 5vw, 80px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--cream);
+    }
+    .menu-title em { font-style: italic; color: var(--gold); }
+    .menu-desc {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(240,229,208,0.45);
+      max-width: 300px;
+      text-align: right;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .menu-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 2px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      cursor: none;
+      transition: transform .5s cubic-bezier(.32,.72,0,1), border-color .3s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .menu-card:hover { transform: translateY(-6px) scale(1.01); border-color: rgba(193,123,48,0.3); }
+    .menu-card-inner {
+      background: var(--bark);
+      border-radius: 18px;
+      padding: 32px;
+      height: 100%;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.06);
+    }
+    .menu-card:nth-child(1) { grid-column: span 5; }
+    .menu-card:nth-child(2) { grid-column: span 4; }
+    .menu-card:nth-child(3) { grid-column: span 3; }
+    .menu-card:nth-child(4) { grid-column: span 3; }
+    .menu-card:nth-child(5) { grid-column: span 5; }
+    .menu-card:nth-child(6) { grid-column: span 4; }
+    .card-tag  { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--amber); margin-bottom: 20px; }
+    .card-name { font-family: var(--ff-serif); font-size: 26px; font-weight: 400; color: var(--cream); margin-bottom: 10px; line-height: 1.15; }
+    .card-desc { font-size: 13px; font-weight: 300; color: rgba(240,229,208,0.4); line-height: 1.6; margin-bottom: 28px; }
+    .card-price { font-family: var(--ff-serif); font-size: 22px; font-weight: 300; color: var(--gold); }
+    .card-icon {
+      position: absolute; top: 24px; right: 24px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(193,123,48,0.12); border: 1px solid rgba(193,123,48,0.2);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-icon svg { width: 18px; height: 18px; stroke: var(--amber); fill: none; stroke-width: 1.5; }
+
     @media (max-width: 900px) {
       #hero { grid-template-columns: 1fr; }
       .hero-content { padding: 100px 6vw 80px; max-width: 100%; }
       .hero-stat-cluster { display: none; }
+      .menu-card:nth-child(n) { grid-column: span 12; }
     }
   </style>
 </head>
@@ -385,6 +490,69 @@
       <div class="stat-num" data-count="3">0</div>
       <div class="stat-label">Locations</div>
     </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Specialty Coffee</span><span>Single Origin Roasts</span><span>Pour Over</span><span>Cold Brew</span><span>Seasonal Blends</span><span>Community First</span><span>Ethically Sourced</span><span>Hand Crafted</span>
+    <span>Specialty Coffee</span><span>Single Origin Roasts</span><span>Pour Over</span><span>Cold Brew</span><span>Seasonal Blends</span><span>Community First</span><span>Ethically Sourced</span><span>Hand Crafted</span>
+  </div>
+</div>
+
+<!-- Menu -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="section-eyebrow">What We Brew</div>
+      <h2 class="menu-title">Crafted <em>with</em><br>Intention</h2>
+    </div>
+    <p class="menu-desc">Each cup is a dialogue between the farmer, the roaster, and you.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card"><div class="menu-card-inner">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M8 2v2M12 2v2M16 2v2M5 6h14l-1 12a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6z"/><path d="M19 8c1.5.5 3 2 3 4s-1.5 3.5-3 4"/></svg></div>
+      <div class="card-tag">Signature</div>
+      <div class="card-name">The Well Espresso</div>
+      <div class="card-desc">Ethiopian and Colombian union — dark chocolate, toasted hazelnut, whisper of dried cherry.</div>
+      <div class="card-price">$4.50</div>
+    </div></div>
+    <div class="menu-card"><div class="menu-card-inner">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg></div>
+      <div class="card-tag">Pour Over</div>
+      <div class="card-name">Morning Light</div>
+      <div class="card-desc">Washed Kenyan single origin. Jasmine, citrus peel, clementine finish.</div>
+      <div class="card-price">$6.00</div>
+    </div></div>
+    <div class="menu-card"><div class="menu-card-inner">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 21h10M12 17v4"/></svg></div>
+      <div class="card-tag">Cold Brew</div>
+      <div class="card-name">Midnight Steep</div>
+      <div class="card-desc">18-hour cold-steeped Brazilian. Velvety, low-acid, cocoa and brown sugar.</div>
+      <div class="card-price">$5.50</div>
+    </div></div>
+    <div class="menu-card"><div class="menu-card-inner">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/><path d="M12 8v4l3 3"/></svg></div>
+      <div class="card-tag">Seasonal</div>
+      <div class="card-name">Honey Cortado</div>
+      <div class="card-desc">Ristretto and warm milk, brightened with local wildflower honey.</div>
+      <div class="card-price">$5.00</div>
+    </div></div>
+    <div class="menu-card"><div class="menu-card-inner">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M5 3h14l-1 18H6L5 3z"/><path d="M9 7c0 2 6 2 6 0"/></svg></div>
+      <div class="card-tag">Latte Series</div>
+      <div class="card-name">Amber Fog</div>
+      <div class="card-desc">Cardamom-spiced oat milk latte with a double ristretto base.</div>
+      <div class="card-price">$6.50</div>
+    </div></div>
+    <div class="menu-card"><div class="menu-card-inner">
+      <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 19.56A1 1 0 004.7 21"/><path d="M9.5 9c0 5.25-3.13 7-5.5 9"/></svg></div>
+      <div class="card-tag">Non-Espresso</div>
+      <div class="card-name">The Still</div>
+      <div class="card-desc">Barrel-aged single origin at room temperature. Complex, contemplative, lingering.</div>
+      <div class="card-price">$7.00</div>
+    </div></div>
   </div>
 </section>
 
